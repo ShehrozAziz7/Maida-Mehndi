@@ -10,7 +10,7 @@
   <meta property="og:site_name" content="Maida &amp; Khizar — Wedding Invitations" />
   <meta property="og:title" content="Maida & Khizar — Mehndi Invitation" />
   <meta property="og:description" content="You're invited to celebrate Maida & Khizar's Mehndi. Open this digital invitation for the event details." />
-  <meta property="og:url" content="https://YOUR-VERCEL-DOMAIN.vercel.app/mehndi-emerald" />
+  <meta property="og:url" content="https://maida-mehndi.vercel.app/" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Maida & Khizar — Mehndi Invitation" />
   <meta name="twitter:description" content="You're invited to celebrate Maida & Khizar's Mehndi. Open this digital invitation for the event details." />
@@ -1004,6 +1004,8 @@
       let swallowAudioToggle = false;
       const bgMusic = new Audio('Mehndi.mp3');
       bgMusic.preload = 'auto';
+      bgMusic.playsInline = true;
+      bgMusic.setAttribute('playsinline', '');
       bgMusic.loop = false;
       bgMusic.volume = 0.85;
 
@@ -1043,21 +1045,17 @@
         }
       }
 
-      // While the music is playing it is the master clock, so picture and sound can never drift apart
-      // (no re-seeking = no stutter). If the music is off/paused/unavailable, the normal timer is used.
+      // The invitation animation uses its own clock. Mobile browsers and in-app
+      // browsers can report audio buffering for long periods; audio must never
+      // hold the visual timeline or leave every reveal element hidden.
       function advanceTime(deltaSec) {
-        if (!bgMusic.paused && !bgMusic.ended && !audioFailed) {
-          if (bgMusic.readyState < 3) return currentTime; // music still buffering: hold the picture
-          return Math.min(TOTAL_DURATION, bgMusic.currentTime);
-        }
-        return currentTime + deltaSec;
+        return Math.min(TOTAL_DURATION, currentTime + deltaSec);
       }
 
+      // Audio may finish or buffer independently. Let the visual invitation
+      // complete its full timeline rather than jumping to the final scene.
       bgMusic.addEventListener('ended', () => {
-        if (!isPlaying) return;
-        currentTime = TOTAL_DURATION;
-        renderTimeline(currentTime);
-        setPlaying(false);
+        // Intentionally no timeline change here.
       });
 
       bgMusic.addEventListener('error', () => {
