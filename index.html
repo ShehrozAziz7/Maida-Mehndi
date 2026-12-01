@@ -96,7 +96,11 @@
     .invitation-stage {
       position: relative;
       width: 100%;
-      flex: 1;
+      flex: none;
+      /* Give the mobile scene viewport a definite parent height.
+         A min-height alone does not make 100% child heights resolve in all browsers. */
+      height: 100vh;
+      height: max(752px, 100dvh);
       min-height: 752px;
       background:
         radial-gradient(ellipse at 50% 25%, rgba(21, 74, 61, 0.72) 0%, rgba(7, 34, 28, 0.97) 68%, #041511 100%);
