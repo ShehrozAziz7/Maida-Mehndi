@@ -282,6 +282,31 @@
       transform: scale(1);
     }
 
+    /* Mobile-first breathing room for the event and countdown scenes */
+    @media (max-width: 479px) {
+      .scene[data-scene="2"],
+      .scene[data-scene="3"] {
+        left: 34px;
+        right: 34px;
+        padding-left: 4px;
+        padding-right: 4px;
+      }
+
+      .scene[data-scene="2"] > .w-full {
+        max-width: 280px;
+      }
+
+      .scene[data-scene="2"] .event-card {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+
+      .scene[data-scene="3"] .grid {
+        max-width: 270px;
+        gap: 6px;
+      }
+    }
+
     /* Glassmorphic Gold-Trimmed Event Card */
     .event-card {
       background: linear-gradient(145deg, rgba(13, 53, 43, 0.78) 0%, rgba(7, 34, 28, 0.62) 100%);
